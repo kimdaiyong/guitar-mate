@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#b45309">
 <meta name="format-detection" content="telephone=no">
 <title>기타 메이트</title>
-<meta name="description" content="기타 연주를 위한 코드·가사·오선지 악보, 메트로놈, 튜너를 한 화면에서. 모든 데이터는 기기 안에서만 처리됩니다.">
+<meta name="description" content="기타 연주를 위한 코드·가사·오선지 악보, 메트로놈, 스트로크 연습, 튜너를 한 화면에서. 모든 데이터는 기기 안에서만 처리됩니다.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -724,6 +724,78 @@ html[data-view="staff"] .lysync .lsrow1{display:none}
   .lysync .btn{padding:0 5px; font-size:11px}
   .lysync .lsbpm{min-width:38px; font-size:10.5px; padding:0 2px}
 }
+/* ---------- 스트로크 연습 ---------- */
+#nav button .ic.stic{font-size:14px; font-weight:900; letter-spacing:-1px; line-height:18px}
+.st-card{text-align:center}
+.st-pats{display:grid; grid-template-columns:repeat(3,1fr); gap:6px}
+.st-pat{
+  min-height:52px; padding:4px 2px; border:1px solid var(--line2); border-radius:11px;
+  background:var(--panel2); color:var(--ink); font-family:inherit; min-width:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; line-height:1.15;
+}
+.st-pat b{font-size:13px; font-weight:800; letter-spacing:-.3px; white-space:nowrap}
+.st-pat span{font-size:10px; font-weight:800; color:var(--muted); letter-spacing:0; white-space:nowrap}
+.st-pat.on{background:var(--accent); border-color:var(--accent); color:#fff}
+.st-pat.on span{color:rgba(255,255,255,.88)}
+.st-hero{display:flex; align-items:center; gap:10px; margin-bottom:8px; text-align:left}
+.st-bigbox{
+  flex:none; width:86px; height:86px; border-radius:20px; display:flex; align-items:center; justify-content:center;
+  background:var(--bg2); border:1px solid var(--line); color:var(--accent); font-size:56px; font-weight:900; line-height:1;
+}
+.st-bigbox.rest{color:var(--muted); font-size:46px}
+.st-bigbox.cut{color:var(--bad)}
+.st-bigbox.hit{animation:stHit .16s ease-out}
+@keyframes stHit{0%{transform:scale(1.13)}100%{transform:scale(1)}}
+.st-info{flex:1; min-width:0}
+.st-pname{font-size:18px; font-weight:900; letter-spacing:-.4px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.st-pdesc{font-size:12px; font-weight:700; color:var(--muted); margin-top:2px; line-height:1.4; word-break:keep-all}
+.st-beat{display:inline-block; margin-top:5px; font-size:11.5px; font-weight:800; color:var(--accent); background:var(--chordbg); border:1px solid var(--line); border-radius:999px; padding:2px 9px}
+.st-grid{display:flex; gap:5px; margin-top:4px}
+.st-grp{flex:1; min-width:0; border:1px solid var(--line); border-radius:10px; background:var(--panel2); padding:3px 2px 4px}
+.st-grp.cur{border-color:var(--accent)}
+.st-gnum{font-size:10px; font-weight:800; color:var(--muted); text-align:center; line-height:1.2}
+.st-cells{display:flex; gap:2px; justify-content:center}
+.st-cell{
+  flex:1; min-width:0; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center;
+  font-size:20px; font-weight:900; color:var(--ink2); background:var(--bg2); line-height:1;
+}
+.st-cell.rest{color:var(--muted); font-size:16px; font-weight:700}
+.st-cell.cut{color:var(--bad)}
+.st-cell.on{background:var(--accent); color:#fff; transform:scale(1.06)}
+.st-cell.on.rest{background:var(--line2); color:var(--ink)}
+.st-cell.on.cut{background:#b3392b; color:#fff}
+.st-grp.shuf .st-cell{font-size:15px; height:32px}
+.st-chant{margin-top:9px; font-size:13px; font-weight:800; color:var(--chord); letter-spacing:-.2px; word-break:keep-all}
+.st-tip{margin-top:7px; font-size:12.5px; line-height:1.6; color:var(--ink2); text-align:left; background:var(--panel2); border-radius:10px; padding:8px 10px; word-break:keep-all}
+.st-bpmrow{display:flex; align-items:center; gap:8px; margin:2px 0}
+.st-bpmrow .btn{min-width:48px; min-height:44px; font-size:20px; padding:0}
+.st-bpmval{flex:1; min-width:0; text-align:center; line-height:1}
+.st-bpmval b{font-size:38px; font-weight:900; letter-spacing:-1.5px; font-variant-numeric:tabular-nums}
+.st-bpmval small{font-size:12px; font-weight:800; color:var(--muted); margin-left:4px}
+.st-play{margin:8px 0 4px}
+.st-lab{font-size:11.5px; font-weight:800; color:var(--muted); text-align:left; margin:10px 0 0}
+.st-seg{display:flex; gap:6px; margin-top:5px}
+.st-seg .btn{flex:1; min-width:0; min-height:40px; font-size:12.5px; padding:0 4px; white-space:nowrap}
+.st-seg .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+.st-chords{display:flex; gap:5px; margin-top:7px}
+.st-chords[hidden]{display:none}
+.st-chords .btn{flex:1; min-width:0; min-height:42px; padding:0 2px; font-size:14px}
+.st-chords .btn.on{background:var(--accent); border-color:var(--accent); color:#fff}
+.st-tips{display:flex; flex-wrap:wrap; gap:5px; margin-top:2px}
+.st-tipchip{font-size:11.5px; font-weight:700; color:var(--ink2); background:var(--panel2); border:1px solid var(--line); border-radius:999px; padding:4px 9px}
+@media (max-width:365px){
+  .st-pat b{font-size:12px}
+  .st-pat span{font-size:9px; letter-spacing:-.2px}
+  .st-cell{font-size:18px; height:34px}
+  .st-grp.shuf .st-cell{font-size:13.5px}
+  .st-bigbox{width:76px; height:76px; font-size:50px}
+  .st-bigbox.rest{font-size:42px}
+  .st-pname{font-size:16px}
+  .st-seg .btn{font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  .st-bigbox.hit{animation:none}
+}
 </style>
 </head>
 <body>
@@ -892,7 +964,57 @@ html[data-view="staff"] .lysync .lsrow1{display:none}
       </div>
     </section>
 
-    <!-- ============ 3. 튜너 ============ -->
+    <!-- ============ 3. 스트로크 연습 ============ -->
+    <section class="pane" id="pane-stroke">
+      <div class="scrollall">
+        <div class="card st-card">
+          <div class="st-hero">
+            <div class="st-bigbox" id="stBig" aria-hidden="true">↓</div>
+            <div class="st-info">
+              <div class="st-pname" id="stPatName">8비트 기본</div>
+              <div class="st-pdesc" id="stPatDesc">다운-업 · 팝송·포크·가요 기본</div>
+              <span class="st-beat" id="stBeat">준비</span>
+            </div>
+          </div>
+          <div class="st-grid" id="stGrid" role="img" aria-label="스트로크 박자표"></div>
+          <div class="st-chant" id="stChant">다운 · 다운업 · 다운 · 다운업</div>
+          <div class="st-tip" id="stTip"></div>
+        </div>
+
+        <div class="card">
+          <div class="cardtitle" style="margin-bottom:8px">스트로크 패턴 고르기</div>
+          <div class="st-pats" id="stPats"></div>
+        </div>
+
+        <div class="card st-card">
+          <button class="btn primary big wide st-play" id="stPlay" type="button">▶ 시작</button>
+          <div class="st-bpmrow">
+            <button class="btn" id="stBpmDown" type="button" aria-label="빠르기 5 느리게">−</button>
+            <div class="st-bpmval"><b id="stBpmVal">96</b><small>BPM</small></div>
+            <button class="btn" id="stBpmUp" type="button" aria-label="빠르기 5 빠르게">+</button>
+          </div>
+          <input type="range" class="range" id="stRange" min="40" max="200" step="1" value="96" aria-label="스트로크 빠르기 조절">
+          <div class="rangecap"><span>40 느리게</span><span>200 빠르게</span></div>
+          <div class="st-lab">소리</div>
+          <div class="st-seg" id="stMode">
+            <button class="btn on" type="button" data-smode="chord">🎸 코드 소리</button>
+            <button class="btn" type="button" data-smode="click">🥁 리듬만(클릭)</button>
+          </div>
+          <div class="st-chords" id="stChords"></div>
+        </div>
+
+        <div class="card">
+          <div class="cardtitle" style="margin-bottom:8px">꼭 기억할 자세</div>
+          <div class="st-tips">
+            <span class="st-tipchip">오른손 헛스트로크 유지</span>
+            <span class="st-tipchip">손목 힘 빼기</span>
+            <span class="st-tipchip">45° 피크 각도</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 4. 튜너 ============ -->
     <section class="pane" id="pane-tuner">
       <div class="scrollall">
         <div class="card tuner">
@@ -972,6 +1094,7 @@ html[data-view="staff"] .lysync .lsrow1{display:none}
   <nav id="nav">
     <button class="on" data-tab="sheet"><span class="ic">🎼</span>악보</button>
     <button data-tab="metro"><span class="ic">⏱️</span>메트로놈</button>
+    <button data-tab="stroke"><span class="ic stic" aria-hidden="true">↓↑</span>스트로크</button>
     <button data-tab="tuner"><span class="ic">🎚️</span>튜너</button>
     <button data-tab="chords"><span class="ic">🎸</span>코드</button>
   </nav>
@@ -1068,7 +1191,7 @@ html[data-view="staff"] .lysync .lsrow1{display:none}
       · <b>🎸 코드 반주</b>를 누르면 화면에 보이는 코드 순서대로 기타 반주가 저절로 연주되고, 지금 치는 코드가 표시되며 악보도 따라 내려갑니다. 카포·키를 바꾸면 바뀐 코드로 다시 연주해요. 빠르기는 옆의 − + (2씩)로 맞춥니다.<br>
       · <b>🎵 원곡 듣기</b>를 누르면 유튜브에서 원곡이 열립니다.<br>
       · 맨 위 <b>📂 노래 가져오기</b>로 폰에 있는 MP3·M4A·WAV 파일을 넣으면 파일 이름이 제목인 <b>곡으로 저장</b>되고, 곡 목록에서 다시 골라도 음원이 그대로 있어요(새로고침해도 유지). 이미 있는 곡에 음원을 붙이려면 <b>악보 관리 &gt; 🎧 이 곡에 음원 연결·교체</b>를 누르세요.<br>
-      · 맨 위 오른쪽 <b>🚪 종료</b>를 누르면 노래·반주·메트로놈·튜너를 모두 멈추고, 안내 화면에서 뒤로가기(◀)나 홈 버튼으로 앱을 닫을 수 있어요. <b>다시 열기</b>를 누르면 그 자리로 돌아옵니다.<br>
+      · 맨 위 오른쪽 <b>🚪 종료</b>를 누르면 노래·반주·메트로놈·스트로크·튜너를 모두 멈추고, 안내 화면에서 뒤로가기(◀)나 홈 버튼으로 앱을 닫을 수 있어요. <b>다시 열기</b>를 누르면 그 자리로 돌아옵니다.<br>
       · <b>🎼 MIDI(.mid)·MusicXML(.musicxml·.xml)</b> 악보 파일을 <b>📂 노래·악보</b>로 고르면 그 악보의 음표·코드·가사·조표·박자·빠르기를 그대로 오선지에 그리고, 🎸 코드 반주와 🎵 멜로디 가이드음도 그 음표대로 연주합니다.<br>
       · 이미 올려둔 MP3 곡에 악보 파일을 붙이려면 <b>악보 관리 &gt; 🎼 악보 파일(.mid·.xml) 연결</b>을 누르세요. 노래를 ▶로 틀면 정확한 오선지가 노래에 맞춰 함께 진행하며 흐릅니다.<br>
       · 음원만 있고 악보 파일이 없는 곡은 오선지 위 <b>🙈 추정 음표 숨기기</b>로 소리에서 찾은 음표를 가리고 코드·리듬만 볼 수 있어요.<br> 진행 바를 움직이면 그 지점으로 즉시 같이 이동하고, <b>⏸</b>하면 모두 멈춥니다. <b>연습 속도</b>로 0.75x~1.15x 느리게도 들립니다.<br>
@@ -1086,6 +1209,12 @@ html[data-view="staff"] .lysync .lsrow1{display:none}
       <b>⏱️ 메트로놈</b><br>
       · 첫 박은 소리가 조금 높고 크게 나옵니다.<br>
       · <b>탭 템포</b>를 누르고 박자에 맞춰 여러 번 두드리면 그 빠르기로 맞춰집니다.
+    </div>
+    <div class="hint" style="margin-bottom:10px">
+      <b>↓↑ 스트로크</b><br>
+      · 아래쪽 <b>↓↑ 스트로크</b> 탭에서 6가지 패턴(4비트, 8비트, 칼립소, 셔플, 슬로우 고고, 컷팅)을 골라 박자에 맞춰 쳐 볼 수 있어요. 큰 화살표와 박자 칸이 지금 치는 박을 가리키고 소리도 함께 들려요.<br>
+      · <b>🎸 코드 소리</b>는 G·C·D·Em·Am 중 고른 코드로, <b>🥁 리듬만(클릭)</b>은 박자 클릭만 들려줘요. <b>X</b>는 오른손 옆날로 줄을 눌러 끊는 커트 소리예요.<br>
+      · 헛스트로크 <b>·</b> 칸에서도 오른손은 위아래로 계속 움직여요.
     </div>
     <div class="hint" style="margin-bottom:10px">
       <b>🎚️ 튜너</b><br>
@@ -1943,6 +2072,7 @@ function metroStart(){
   var ctx = audio();
   if (!ctx){ toast("이 브라우저에서는 소리를 낼 수 없어요"); return; }
   if (metro.playing) return;
+  if (stroke.playing) strokeStop();
   metro.playing = true;
   metro.beat = 0;
   metro.nextTime = ctx.currentTime + 0.15;
@@ -2438,6 +2568,7 @@ function accompStart(){
     if (pr && pr.catch) pr.catch(function(){});
   } catch (e) {}
   if (accomp.playing) return;
+  if (stroke.playing) strokeStop();
   stopScroll();
   buildAccompEvents();
   if (!accomp.events.length){ toast("이 곡에는 반주할 코드가 없어요"); return; }
@@ -2458,6 +2589,271 @@ function accompStart(){
   toast("🎸 반주 시작 · " + metro.bpm + " BPM · " + (ACC_STYLE_LABEL[accomp.style] || ""));
 }
 function toggleAccomp(){ if (accomp.playing) accompStop(); else accompStart(); }
+
+/* ================= 스트로크 연습 ================= */
+var STROKE_CHORDS = ["G", "C", "D", "Em", "Am"];
+var STROKE_GLYPH = { D: "↓", U: "↑", X: "X", "-": "·" };
+var STROKE_PATTERNS = [
+  { id: "four", name: "4비트", div: 2, bpm: 80,
+    tokens: ["D","-","D","-","D","-","D","-"], acc: [0, 4],
+    desc: "기본 다운 · 찬송가·느린 발라드·코드 체인지 연습",
+    chant: "다운 · 다운 · 다운 · 다운",
+    tip: "1·3박은 조금 세게, 2·4박은 가볍게. 다음 코드로 바꾸기 전 박에서 왼손을 미리 옮겨요." },
+  { id: "eight", name: "8비트 기본", div: 2, bpm: 96,
+    tokens: ["D","-","D","U","D","-","D","U"], acc: [0, 4],
+    desc: "다운-업 · 팝송·포크·가요 기본",
+    chant: "다운 · 다운업 · 다운 · 다운업",
+    tip: "‘앤(&)’ 타이밍에서 업스트로크(↑). 소리가 안 나는 칸에서도 오른손은 위아래로 계속 움직여요." },
+  { id: "calypso", name: "칼립소", div: 2, bpm: 108,
+    tokens: ["D","-","D","U","-","U","D","U"], acc: [0, 4],
+    desc: "통기타 국민 리듬 · 3박 다운 비우기",
+    chant: "다운 · 다운업 · 업다운업",
+    tip: "3박의 다운(↓)을 비우고 바로 업(↑)으로 넘어가요. ‘다운·다운업·업다운업’으로 소리 내어 세어요." },
+  { id: "shuffle", name: "셔플", div: 3, bpm: 88,
+    tokens: ["D","-","U","D","-","U","D","-","U","D","-","U"], acc: [0, 3, 6, 9],
+    desc: "바운스 · 셋잇단음표 스윙 · 트로트·블루스",
+    chant: "딴~ 따 · 딴~ 따 · 딴~ 따 · 딴~ 따",
+    tip: "한 박을 셋으로 나눠 ‘딴–따’처럼 굴려요. 다운은 길게, 뒤의 업은 짧게 끊어 쳐요." },
+  { id: "gogo", name: "슬로우 고고", div: 2, bpm: 84,
+    tokens: ["D","-","-","U","-","U","D","U"], acc: [0, 6],
+    desc: "16비트 느낌 · 감성 발라드·트로트 발라드",
+    chant: "다운 · · 업 · 업 다운업",
+    tip: "첫 다운은 낮은 줄(저음)을 묵직하게, 업은 높은 줄만 가볍게 긁어 올려요." },
+  { id: "cut", name: "컷팅", div: 2, bpm: 100,
+    tokens: ["D","U","X","U","D","U","X","U"], acc: [0, 4],
+    desc: "퍼커시브 · 2·4박 커트 그루브",
+    chant: "다운 업 컥 업 · 다운 업 컥 업",
+    tip: "X(컥)는 오른손 옆날로 줄을 눌러 소리를 끊는 커트예요. 커트 뒤에 바로 업으로 이어 가요." }
+];
+var stroke = { playing: false, patIdx: 1, bpm: 96, chord: "G", mode: "chord", timer: null, nextTime: 0, step: 0, uiTimers: [] };
+
+function stPat(){ return STROKE_PATTERNS[stroke.patIdx] || STROKE_PATTERNS[0]; }
+function strokeSave(){
+  try { store.set("gm_stroke_v1", { pat: stroke.patIdx, bpm: stroke.bpm, chord: stroke.chord, mode: stroke.mode }); } catch (e) {}
+}
+function buildStrokeUI(){
+  var box = $("#stPats");
+  if (box){
+    box.innerHTML = "";
+    STROKE_PATTERNS.forEach(function(p, i){
+      var b = el("button", "st-pat" + (i === stroke.patIdx ? " on" : ""));
+      b.type = "button";
+      b.setAttribute("data-spat", String(i));
+      b.setAttribute("aria-pressed", i === stroke.patIdx ? "true" : "false");
+      b.appendChild(el("b", null, p.name));
+      b.appendChild(el("span", null, p.tokens.map(function(t){ return STROKE_GLYPH[t]; }).join("")));
+      box.appendChild(b);
+    });
+  }
+  var cb = $("#stChords");
+  if (cb){
+    cb.innerHTML = "";
+    STROKE_CHORDS.forEach(function(c){
+      var b = el("button", "btn" + (c === stroke.chord ? " on" : ""), c);
+      b.type = "button";
+      b.setAttribute("data-schord", c);
+      b.setAttribute("aria-pressed", c === stroke.chord ? "true" : "false");
+      cb.appendChild(b);
+    });
+  }
+  renderStrokePattern();
+  updateStrokeUI();
+}
+function renderStrokePattern(){
+  var p = stPat();
+  $("#stPatName").textContent = p.name;
+  $("#stPatDesc").textContent = p.desc;
+  $("#stChant").textContent = p.chant;
+  $("#stTip").textContent = "💡 " + p.tip;
+  var grid = $("#stGrid");
+  grid.innerHTML = "";
+  var groups = Math.round(p.tokens.length / p.div);
+  for (var g = 0; g < groups; g++){
+    var grp = el("div", "st-grp" + (p.div === 3 ? " shuf" : ""));
+    grp.setAttribute("data-grp", String(g));
+    grp.appendChild(el("div", "st-gnum", String(g + 1)));
+    var cells = el("div", "st-cells");
+    for (var k = 0; k < p.div; k++){
+      var idx = g * p.div + k;
+      var tok = p.tokens[idx];
+      var c = el("div", "st-cell" + (tok === "-" ? " rest" : (tok === "X" ? " cut" : "")), STROKE_GLYPH[tok]);
+      c.setAttribute("data-st", String(idx));
+      cells.appendChild(c);
+    }
+    grp.appendChild(cells);
+    grid.appendChild(grp);
+  }
+  grid.setAttribute("aria-label", p.name + " 스트로크: " + p.tokens.map(function(t){ return STROKE_GLYPH[t]; }).join(" "));
+  strokeResetVisual();
+}
+function strokeSetBig(tok){
+  var big = $("#stBig");
+  if (!big) return;
+  big.textContent = STROKE_GLYPH[tok];
+  big.classList.toggle("rest", tok === "-");
+  big.classList.toggle("cut", tok === "X");
+  big.classList.remove("hit");
+  void big.offsetWidth;
+  big.classList.add("hit");
+}
+function strokeResetVisual(){
+  var p = stPat();
+  strokeSetBig(p.tokens[0]);
+  $$("#stGrid .st-cell").forEach(function(c){ c.classList.remove("on"); });
+  $$("#stGrid .st-grp").forEach(function(g){ g.classList.remove("cur"); });
+  var bl = $("#stBeat");
+  if (bl) bl.textContent = stroke.playing ? "1박" : "준비";
+}
+function strokeFlash(idx, beat){
+  var p = stPat();
+  $$("#stGrid .st-cell").forEach(function(c){ c.classList.toggle("on", parseInt(c.getAttribute("data-st"), 10) === idx); });
+  $$("#stGrid .st-grp").forEach(function(g){ g.classList.toggle("cur", parseInt(g.getAttribute("data-grp"), 10) === beat); });
+  strokeSetBig(p.tokens[idx]);
+  var bl = $("#stBeat");
+  if (bl) bl.textContent = (beat + 1) + "박";
+}
+/* 커트(X) 소리: 짧은 잡음 + 낮은 ‘툭’ */
+function strokeNoise(ctx, when, gain, freq){
+  if (!ctx) return;
+  var sr = ctx.sampleRate;
+  var len = Math.floor(sr * 0.14);
+  var buf = ctx.createBuffer(1, len, sr);
+  var d = buf.getChannelData(0);
+  for (var i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+  var src = ctx.createBufferSource(); src.buffer = buf;
+  var bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = freq || 1500; bp.Q.value = 0.8;
+  var g = ctx.createGain();
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(gain, when + 0.005);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.075);
+  src.connect(bp); bp.connect(g); g.connect(accBus(ctx));
+  src.start(when);
+  try { src.stop(when + 0.15); } catch (e) {}
+  var osc = ctx.createOscillator(), g2 = ctx.createGain();
+  osc.type = "triangle";
+  osc.frequency.setValueAtTime(210, when);
+  osc.frequency.exponentialRampToValueAtTime(85, when + 0.07);
+  g2.gain.setValueAtTime(0.0001, when);
+  g2.gain.exponentialRampToValueAtTime(gain * 0.6, when + 0.006);
+  g2.gain.exponentialRampToValueAtTime(0.0001, when + 0.1);
+  osc.connect(g2); g2.connect(accBus(ctx));
+  osc.start(when);
+  try { osc.stop(when + 0.12); } catch (e) {}
+}
+/* 리듬만(클릭): 다운은 낮게, 업은 높게 */
+function strokeClick(ctx, when, up, accent){
+  if (!ctx) return;
+  var osc = ctx.createOscillator(), g = ctx.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(up ? 1480 : 1046, when);
+  var peak = accent ? 0.5 : 0.34;
+  g.gain.setValueAtTime(0.0001, when);
+  g.gain.exponentialRampToValueAtTime(peak, when + 0.004);
+  g.gain.exponentialRampToValueAtTime(0.0001, when + 0.07);
+  osc.connect(g); g.connect(ctx.destination);
+  osc.start(when);
+  try { osc.stop(when + 0.09); } catch (e) {}
+}
+function strokePlayToken(ctx, when, tok, accent){
+  if (tok === "-") return;                       /* 헛스트로크: 소리 없이 손만 움직임 */
+  if (tok === "X"){ strokeNoise(ctx, when, 0.34, 1500); return; }
+  var up = tok === "U";
+  if (stroke.mode === "click"){ strokeClick(ctx, when, up, accent); return; }
+  var p = parseChord(stroke.chord);
+  if (!p) return;
+  var sh = shapeFor(p.pc, p.q);
+  if (!sh) return;
+  var active = [];
+  for (var i = 0; i < 6; i++) if (sh.frets[i] >= 0) active.push(i);
+  var list = up ? active.slice().reverse().slice(0, 4) : active;
+  var gap = up ? 0.012 : 0.016;
+  var base = up ? 0.085 : 0.14;
+  if (accent) base *= 1.22;
+  var dur = up ? 0.85 : 1.5;
+  for (var k = 0; k < list.length; k++){
+    var s = list[k], f = sh.frets[s];
+    accNote(ctx, STRINGS[s].freq * Math.pow(2, f / 12), when + k * gap, base * (k === 0 ? 1 : 0.92), dur);
+  }
+}
+function strokeSchedule(){
+  var ctx = AC; if (!ctx || !stroke.playing) return;
+  var p = stPat();
+  var stepDur = (60 / stroke.bpm) / p.div;
+  if (stroke.nextTime < ctx.currentTime - 0.25) stroke.nextTime = ctx.currentTime + 0.08;
+  while (stroke.nextTime < ctx.currentTime + 0.12){
+    var idx = stroke.step % p.tokens.length;
+    var tok = p.tokens[idx];
+    var beat = Math.floor(idx / p.div);
+    var acc = p.acc.indexOf(idx) >= 0;
+    strokePlayToken(ctx, stroke.nextTime, tok, acc);
+    (function(i, b, when){
+      var delay = Math.max(0, (when - ctx.currentTime) * 1000 - 8);
+      var id = setTimeout(function(){ if (stroke.playing) strokeFlash(i, b); }, delay);
+      stroke.uiTimers.push(id);
+      if (stroke.uiTimers.length > 120) stroke.uiTimers.splice(0, 60);
+    })(idx, beat, stroke.nextTime);
+    stroke.nextTime += stepDur;
+    stroke.step++;
+  }
+}
+function strokeStart(){
+  var ctx = audio();
+  if (!ctx){ toast("이 브라우저에서는 소리를 낼 수 없어요"); return; }
+  try {
+    var pr = ctx.resume();
+    if (pr && pr.catch) pr.catch(function(){});
+  } catch (e) {}
+  if (stroke.playing) return;
+  if (metro.playing) metroStop();
+  if (accomp.playing) accompStop();
+  if (tuner.on) tunerStop();
+  stroke.playing = true;
+  stroke.step = 0;
+  stroke.nextTime = ctx.currentTime + 0.16;
+  strokeSchedule();
+  stroke.timer = setInterval(strokeSchedule, 25);
+  updateStrokeUI();
+  syncWake();
+}
+function strokeStop(){
+  if (!stroke.playing){
+    if (stroke.timer){ clearInterval(stroke.timer); stroke.timer = null; }
+    return;
+  }
+  stroke.playing = false;
+  if (stroke.timer){ clearInterval(stroke.timer); stroke.timer = null; }
+  stroke.uiTimers.forEach(function(t){ clearTimeout(t); });
+  stroke.uiTimers = [];
+  strokeResetVisual();
+  updateStrokeUI();
+  try { syncWake(); } catch (e) {}
+}
+function updateStrokeUI(){
+  var bal = stroke.bpm;
+  var btn = $("#stPlay");
+  if (btn) btn.textContent = stroke.playing ? "⏹ 정지" : "▶ 시작";
+  var pv = $("#stBpmVal"); if (pv) pv.textContent = bal;
+  var rg = $("#stRange"); if (rg) rg.value = bal;
+  var bl = $("#stBeat"); if (bl && !stroke.playing) bl.textContent = "준비";
+  $$("#stMode .btn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-smode") === stroke.mode); });
+  var ch = $("#stChords"); if (ch) ch.hidden = stroke.mode !== "chord";
+  $$("#stChords .btn").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-schord") === stroke.chord); b.setAttribute("aria-pressed", b.getAttribute("data-schord") === stroke.chord ? "true" : "false"); });
+  $$("#stPats .st-pat").forEach(function(b, i){ b.classList.toggle("on", i === stroke.patIdx); b.setAttribute("aria-pressed", i === stroke.patIdx ? "true" : "false"); });
+}
+function setStrokeBpm(v){
+  stroke.bpm = clamp(Math.round(v), 40, 200);
+  updateStrokeUI();
+  strokeSave();
+}
+function selectStrokePattern(i){
+  if (i < 0 || i >= STROKE_PATTERNS.length) return;
+  if (stroke.playing) strokeStop();
+  stroke.patIdx = i;
+  stroke.bpm = STROKE_PATTERNS[i].bpm;
+  renderStrokePattern();
+  updateStrokeUI();
+  strokeSave();
+}
 
 /* ================= 튜너 ================= */
 var tuner = { on: false, stream: null, src: null, analyser: null, buf: null, raf: 0, lock: -1, last: 0, hist: [], rms: 0, seen: 0 };
@@ -6546,7 +6942,7 @@ function initStaffUI(){
 /* ================= 화면 켜두기 ================= */
 var wakeLock = null;
 function syncWake(){
-  var need = state.scrollOn || metro.playing || accomp.playing || audioPlaying();
+  var need = state.scrollOn || metro.playing || accomp.playing || stroke.playing || audioPlaying();
   try {
     if (need && !wakeLock && navigator.wakeLock && navigator.wakeLock.request){
       navigator.wakeLock.request("screen").then(function(lock){
@@ -6567,6 +6963,7 @@ function quitAllSound(){
   stopAudioSync();
   try { setAudioBtn(false); } catch (e) {}
   if (accomp.playing) accompStop();
+  if (stroke.playing) strokeStop();
   if (typeof staffStopTick === "function") staffStopTick();
   metroStop();
   if (tuner.on) tunerStop();
@@ -6655,6 +7052,7 @@ function showTab(name){
   $$("#nav button").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-tab") === name); });
   $$(".pane").forEach(function(p){ p.classList.toggle("on", p.id === "pane-" + name); });
   if (name !== "tuner" && tuner.on) tunerStop();
+  if (name !== "stroke" && stroke.playing) strokeStop();
   if (name === "chords") renderLibrary();
 }
 
@@ -7088,6 +7486,28 @@ function bindUI(){
     if (metro.playing){ metro.beat = 0; }
   });
   $("#btnTap").addEventListener("click", tapTempo);
+
+  /* 스트로크 연습 */
+  $("#stPats").addEventListener("click", function(e){
+    var b = e.target.closest("[data-spat]");
+    if (b) selectStrokePattern(parseInt(b.getAttribute("data-spat"), 10));
+  });
+  $("#stPlay").addEventListener("click", function(){ if (stroke.playing) strokeStop(); else strokeStart(); });
+  $("#stRange").addEventListener("input", function(){ setStrokeBpm(parseInt(this.value, 10)); });
+  $("#stBpmDown").addEventListener("click", function(){ setStrokeBpm(stroke.bpm - 5); });
+  $("#stBpmUp").addEventListener("click", function(){ setStrokeBpm(stroke.bpm + 5); });
+  $("#stMode").addEventListener("click", function(e){
+    var b = e.target.closest("[data-smode]");
+    if (!b) return;
+    stroke.mode = b.getAttribute("data-smode") === "click" ? "click" : "chord";
+    updateStrokeUI(); strokeSave();
+  });
+  $("#stChords").addEventListener("click", function(e){
+    var b = e.target.closest("[data-schord]");
+    if (!b) return;
+    stroke.chord = b.getAttribute("data-schord");
+    updateStrokeUI(); strokeSave();
+  });
   $("#presetBtns").addEventListener("click", function(e){
     var b = e.target.closest("[data-preset]");
     if (!b) return;
@@ -7410,6 +7830,15 @@ function init(){
   $$("#viewTabs .vt").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-view") === state.view); });
   renderSheet();
   updateAccompUI();
+  var stSaved = null;
+  try { stSaved = store.get("gm_stroke_v1", null); } catch (e) { stSaved = null; }
+  if (stSaved && typeof stSaved === "object"){
+    if (typeof stSaved.pat === "number" && STROKE_PATTERNS[stSaved.pat]) stroke.patIdx = stSaved.pat;
+    if (typeof stSaved.bpm === "number" && stSaved.bpm >= 40 && stSaved.bpm <= 200) stroke.bpm = Math.round(stSaved.bpm);
+    if (STROKE_CHORDS.indexOf(stSaved.chord) >= 0) stroke.chord = stSaved.chord;
+    if (stSaved.mode === "click" || stSaved.mode === "chord") stroke.mode = stSaved.mode;
+  }
+  buildStrokeUI();
   initPlayerUI();
   syncAudioForSong();
   bindUI();
